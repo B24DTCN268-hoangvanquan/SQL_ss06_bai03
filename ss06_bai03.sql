@@ -1,0 +1,27 @@
+
+CREATE DATABASE Detection_hotel;
+USE Detection_hotel;
+
+CREATE TABLE Bookings (
+    booking_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    status VARCHAR(20)
+);
+
+INSERT INTO Bookings (user_id, status) VALUES
+(101,'CANCELLED'),(101,'CANCELLED'),(101,'CANCELLED'),
+(101,'CONFIRMED'),(101,'CONFIRMED'),(101,'CONFIRMED'),
+(101,'CONFIRMED'),(101,'CONFIRMED'),(101,'CONFIRMED'),
+(101,'CANCELLED'),(101,'CANCELLED'),
+
+(102,'CANCELLED'),(102,'CANCELLED'),(102,'CANCELLED'),
+(102,'CONFIRMED'),(102,'CONFIRMED'),(102,'CONFIRMED'),
+(102,'CONFIRMED'),(102,'CONFIRMED'),(102,'CONFIRMED'),
+(102,'CONFIRMED');
+
+SELECT 
+    user_id,
+    COUNT(*) AS total_bookings,
+    SUM(CASE WHEN status = 'CANCELLED' THEN 1 ELSE 0 END) AS cancelled_bookings
+FROM Bookings
+GROUP BY user_id;
